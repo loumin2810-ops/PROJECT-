@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý tài khoản ngân hàng</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #222;
+      --personal: #e3f2fd;
+      --business: #fff3e0;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #eee;
+      --personal: #1a2a3a;
+      --business: #3a2a1a;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .form {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .card.personal {
+      background: var(--personal);
+    }
+
+    .card.business {
+      background: var(--business);
+    }
+
+    .tag {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .empty {
+      text-align: center;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💳 Quản lý tài khoản ngân hàng</h1>
+
+  <div class="toggle">
+    <button onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
+
+  <div class="container">
+
+    <!-- FORM -->
+    <div class="form">
+      <input id="bank" placeholder="Ngân hàng">
+      <input id="holder" placeholder="Chủ tài khoản">
+      <input id="account" placeholder="Số tài khoản">
+      <select id="type">
+        <option value="personal">Cá nhân</option>
+        <option value="business">Doanh nghiệp</option>
+      </select>
+      <button onclick="addAccount()">➕ Thêm tài khoản</button>
+    </div>
+
+    <!-- LIST -->
+    <div id="list" class="list"></div>
+
+  </div>
+
+  <script>
+    const list = document.getElementById("list")
+    const data = JSON.parse(localStorage.getItem("bankAccounts")) || []
+
+    function render() {
+      list.innerHTML = ""
+
+      if (data.length === 0) {
+        list.innerHTML = `<p class="empty">Chưa có tài khoản nào</p>`
+        return
+      }
+
+      data.forEach(acc => {
+        list.innerHTML += `
+          <div class="card ${acc.type}">
+            <h3>${acc.bank}</h3>
+            <p>Chủ TK: ${acc.holder}</p>
+            <p>Số TK: **** **** **** ${acc.last4}</p>
+            <span class="tag">${acc.type === "personal" ? "Cá nhân" : "Doanh nghiệp"}</span>
+          </div>
+        `
+      })
+    }
+
+    function addAccount() {
+      const bank = document.getElementById("bank").value.trim()
+      const holder = document.getElementById("holder").value.trim()
+      const account = document.getElementById("account").value.trim()
+      const type = document.getElementById("type").value
+
+      if (!bank || !holder || !account) {
+        alert("Nhập đầy đủ thông tin")
+        return
+      }
+
+      const newAcc = {
+        bank,
+        holder,
+        last4: account.slice(-4),
+        type
+      }
+
+
+      data.push(newAcc)
+      localStorage.setItem("bankAccounts", JSON.stringify(data))
+      render()
+
+      document.getElementById("bank").value = ""
+      document.getElementById("holder").value = ""
+      document.getElementById("account").value = ""
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark")
+    }
+
+    render()
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nhập kho & In Bill</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+h1{
+text-align:center;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:800px;
+margin:auto;
+}
+
+input{
+padding:10px;
+margin:5px;
+width:150px;
+}
+
+button{
+padding:10px 15px;
+background:#27ae60;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+.total{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Nhập kho & viết bill</h1>
+
+<input id="name" placeholder="Tên hàng">
+<input id="qty" type="number" placeholder="Số lượng">
+<input id="price" type="number" placeholder="Giá">
+
+<button onclick="add()">Thêm</button>
+
+<table>
+
+<thead>
+<tr>
+<th>Tên hàng</th>
+<th>Số lượng</th>
+<th>Giá</th>
+<th>Tổng</th>
+</tr>
+</thead>
+
+<tbody id="list"></tbody>
+
+</table>
+
+<div class="total" id="total">
+Tổng tiền: 0
+</div>
+
+<br>
+
+<button onclick="printBill()">In Bill</button>
+
+</div>
+
+<script>
+
+let items=[]
+let total=0
+
+function add(){
+
+let name=document.getElementById("name").value
+let qty=Number(document.getElementById("qty").value)
+let price=Number(document.getElementById("price").value)
+
+let sum=qty*price
+
+items.push({name,qty,price,sum})
+
+render()
+
+}
+
+function render(){
+
+let html=""
+total=0
+
+items.forEach(i=>{
+
+total+=i.sum
+
+html+=`
+<tr>
+<td>${i.name}</td>
+<td>${i.qty}</td>
+<td>${i.price}</td>
+<td>${i.sum}</td>
+</tr>
+`
+
+})
+
+document.getElementById("list").innerHTML=html
+document.getElementById("total").innerText="Tổng tiền: "+total
+
+}
+
+function printBill(){
+
+window.print()
+
+}
+
+</script>
+
+</body>
+</html>
